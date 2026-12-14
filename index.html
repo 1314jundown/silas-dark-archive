@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#030507">
+<title>黑暗档案 · Silas</title>
+<link rel="stylesheet" href="style.css">
+<link rel="preload" href="assets/art-v6/wall.webp" as="image" fetchpriority="high">
+<link rel="preload" href="assets/art-v6/portrait.webp" as="image" fetchpriority="high">
+</head>
+<body>
+<main id="stage" aria-label="侦探 OC 互动档案">
+<div class="art" aria-hidden="true"></div>
+<div class="actor" aria-hidden="true"><div class="breathing"></div>
+<div class="hat" id="hat" aria-hidden="true"><div class="cap"></div><div class="brim"></div><div class="pom"></div></div></div>
+<div id="beam"></div><div id="blackout"></div>
+<button class="char-touch" id="character" aria-label="点击角色，与他对话"></button>
+<div id="intro"><div class="ring"></div>移动光束，寻找线索<br><span style="font-size:12px;opacity:.65">触摸 / 移动鼠标</span><br><button class="entry" id="directChat"><i class="icon i-message-text" aria-hidden="true"></i>直接聊天</button></div>
+<button class="hotspot" data-id="clipping" style="--hx:9%;--hy:14%" aria-label="查看失踪者剪报"></button>
+<button class="hotspot" data-id="photo" style="--hx:14%;--hy:33%" aria-label="查看证物照片"></button>
+<button class="hotspot" data-id="memo" style="--hx:87%;--hy:40%" aria-label="查看调查备忘"></button>
+<button class="hotspot" data-id="connection" style="--hx:94%;--hy:15%" aria-label="查看线索关系"></button>
+<div class="hud">
+  <div class="topbar"><div class="mode-tabs" role="group" aria-label="游戏模式"><button class="mode-button" id="investigateMode" aria-pressed="true"><i class="icon i-search" aria-hidden="true"></i>调查</button><button class="mode-button" id="chatMode" aria-pressed="false"><i class="icon i-message-text" aria-hidden="true"></i>聊天</button></div><div class="meta-controls"><div class="counter" id="counter">档案 0/4</div><button class="iconbtn" id="lights" aria-label="打开照明" title="打开照明"><i class="icon i-lightbulb" aria-hidden="true"></i></button></div></div>
+  <div class="dialogue-zone">
+    <div class="choices" id="choices" aria-label="对话选项"></div>
+    <section class="dialogue-shell" aria-label="角色对话">
+      <div class="dialogue-head"><span class="speaker" id="speaker">[ Silas ]</span><div class="dialogue-actions"><button class="mini-action" id="history" aria-label="对话记录"><i class="icon i-clock" aria-hidden="true"></i>记录</button><button class="gift" id="gift" aria-label="送礼物"><i class="icon i-gift" aria-hidden="true"></i>赠礼</button></div></div>
+      <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+      <div class="chibi" id="chibi" aria-hidden="true"><img class="face is-visible" data-face="neutral" src="assets/art-v6/neutral.webp" alt="" draggable="false"><img class="face" decoding="async" fetchpriority="low" data-face="open" src="assets/art-v6/open.webp" alt="" draggable="false"><img class="face" decoding="async" fetchpriority="low" data-face="awkward" src="assets/art-v6/awkward.webp" alt="" draggable="false"><img class="face" decoding="async" fetchpriority="low" data-face="happy" src="assets/art-v6/happy.webp" alt="" draggable="false"><img class="face" decoding="async" fetchpriority="low" data-face="confused" src="assets/art-v6/confused.webp" alt="" draggable="false"><img class="face" decoding="async" fetchpriority="low" data-face="nervous" src="assets/art-v6/nervous.webp" alt="" draggable="false"><img class="face" decoding="async" fetchpriority="low" data-face="startled" src="assets/art-v6/startled.webp" alt="" draggable="false"><img class="face" decoding="async" fetchpriority="low" data-face="blush" src="assets/art-v6/blush.webp" alt="" draggable="false"><img class="face" decoding="async" fetchpriority="low" data-face="pout" src="assets/art-v6/pout.webp" alt="" draggable="false"></div>
+      <div id="userLine"></div><button class="dialogue-line idle" id="dialogue" aria-label="开始对话">点击角色，开始对话</button>
+      <form id="chatForm" autocomplete="off"><input id="chatInput" type="text" maxlength="160" aria-label="输入聊天内容" placeholder="和 Silas 说点什么…" enterkeyhint="send"><button id="sendChat" aria-label="发送" title="发送"><i class="icon i-send" aria-hidden="true"></i></button></form><div class="dialogue-foot"><span id="offlineLabel">离线试玩 · 预设回复</span><span class="dialogue-hint" id="dialogueHint"></span></div>
+    </section>
+  </div>
+</div>
+<div id="flash"></div>
+<div class="panelwrap" id="overlay" aria-hidden="true"><section class="panel" role="dialog" aria-modal="true" aria-labelledby="panelTitle">
+<button class="close" id="close" aria-label="关闭"><i class="icon i-close" aria-hidden="true"></i></button>
+<div id="panelContent"></div>
+</section></div>
+</main>
+<script src="game.js" defer></script>
+</body></html>
